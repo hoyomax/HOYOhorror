@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>临界回声 · HOYO HORROR</title><meta name="theme-color" content="#0c1010">
+<meta name="description" content="水疗室、山间公路、风暴山坡。找到三盏红灯，听见失踪者最后的回声。支持 WebXR 和普通浏览器。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23111413'/%3E%3Cpath d='M6 27L14 11M14 32L26 8M26 29L34 13' stroke='%23e85635' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><path d="M6 27L14 11M14 32L26 8M26 29L34 13" stroke-width="5"/></symbol>
+<symbol id="arrow" viewBox="0 0 28 28"><path d="M2 14H25M16 5L25 14L16 23"/></symbol>
+<symbol id="goggles" viewBox="0 0 24 24"><path d="M6 6H18Q21 6 22 14Q22 18 18 18Q16 18 14 15Q12 13 10 15Q8 18 6 18Q2 18 2 14Q3 6 6 6Z"/><path d="M6 11H9M15 11H18"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 10H6L11 6V18L6 14H3Z M15 9Q18 12 15 15M18 6Q24 12 18 18"/></symbol>
+</defs></svg>
+<canvas id="world" hidden></canvas>
+<main id="menu">
+<header><div class="brand"><svg><use href="#logo"/></svg>HOYO HORROR</div>
+<div class="device"><svg><use href="#goggles"/></svg><span id="mode">WEBXR</span></div></header>
+<section class="title"><div><h1>临界回声</h1><div class="sub">E C H O E S  &nbsp; O F  &nbsp; T H E  &nbsp; V E R G E</div></div>
+<p id="story">沿着红灯，找回三段失落的信号。</p></section>
+<nav aria-label="选择场景">
+<button class="entry" data-room="0" aria-label="进入水疗室"><img src="res/c1.webp" alt=""><span class="frame"></span><small>01</small><strong>水疗室<i>HYDROTHERAPY</i></strong><svg><use href="#arrow"/></svg></button>
+<button class="entry" data-room="1" aria-label="进入山间公路"><img src="res/c2.webp" alt=""><span class="frame"></span><small>02</small><strong>山间公路<i>THE SWITCHBACK</i></strong><svg><use href="#arrow"/></svg></button>
+<button class="entry" data-room="2" aria-label="进入风暴山坡"><img src="res/c3.webp" alt=""><span class="frame"></span><small>03</small><strong>风暴山坡<i>STORM RIDGE</i></strong><svg><use href="#arrow"/></svg></button>
+</nav>
+<footer><div id="instructions">WASD 移动　 ·　 拖动环视　 ·　 E 接收信号</div><div class="headphones"><svg><use href="#sound"/></svg> 建议佩戴耳机</div></footer>
+<div id="error" role="status"></div>
+</main>
+<section id="hud" hidden>
+<div class="vignette"></div>
+<div class="toolbar"><button id="back">←　选景</button><span id="chapter"></span></div>
+<button id="vr" hidden>进入 VR</button>
+<div id="sight"></div>
+<div id="caption" role="status"></div>
+<div id="pad"><i></i></div>
+<button id="action" aria-label="接收信号或切换手电"><span>手电</span></button>
+<div id="tip"></div>
+</section>
+<div id="loading" hidden><svg><use href="#logo"/></svg><p id="loadtext">信号接入中</p></div>
+<script type="module" src="app.js"></script>
+</body></html>
