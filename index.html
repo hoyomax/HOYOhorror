@@ -5,7 +5,7 @@
 <title>临界回声 · HOYO HORROR</title><meta name="theme-color" content="#0c1010">
 <meta name="description" content="水疗室、山间公路、风暴山坡。找到三盏红灯，听见失踪者最后的回声。支持 WebXR 和普通浏览器。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23111413'/%3E%3Cpath d='M6 27L14 11M14 32L26 8M26 29L34 13' stroke='%23e85635' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css?v=3"></head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="logo" viewBox="0 0 40 40"><path d="M6 27L14 11M14 32L26 8M26 29L34 13" stroke-width="5"/></symbol>
@@ -31,12 +31,12 @@
 <div class="vignette"></div>
 <div class="toolbar"><button id="back">←　选景</button><span id="chapter"></span></div>
 <button id="vr" hidden>进入 VR</button>
-<div id="sight"></div>
+<output id="perf" hidden></output><div id="sight"></div>
 <div id="caption" role="status"></div>
 <div id="pad"><i></i></div>
 <button id="action" aria-label="接收信号或切换手电"><span>手电</span></button>
 <div id="tip"></div>
 </section>
 <div id="loading" hidden><svg><use href="#logo"/></svg><p id="loadtext">信号接入中</p></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body></html>
